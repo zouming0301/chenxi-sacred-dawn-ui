@@ -1,0 +1,20 @@
+{
+  "name": "ChenXi · Sacred Dawn",
+  "short_name": "Sacred Dawn",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171233",
+  "theme_color": "#fbf8f4",
+  "icons": [
+    {
+      "src": "/static/icon-192.png?v=20261211a",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/favicon.svg?v=20261211a",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

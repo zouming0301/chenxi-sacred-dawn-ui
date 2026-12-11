@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-realm="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#06061a" media="(prefers-color-scheme: dark)" />
+  <title>ChenXi · Sacred Dawn</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=20261211a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=20261211a" />
+  <link rel="shortcut icon" href="/static/favicon.ico?v=20261211a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=20261211a" />
+  <link rel="manifest" href="/static/site.webmanifest?v=20261211a" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261211a" />
+</head>
+<body>
+  <!-- LIVING CELESTIAL CANOPY -->
+  <div class="ether" id="ether" aria-hidden="true">
+    <div class="ether-rays"></div>
+    <div class="ether-orb o1"></div>
+    <div class="ether-orb o2"></div>
+    <div class="ether-orb o3"></div>
+    <div class="ether-orb o4"></div>
+    <div class="ether-stars s1"></div>
+    <div class="ether-stars s2"></div>
+    <div class="ether-mist m1"></div>
+    <div class="ether-mist m2"></div>
+    <div class="ether-motes" id="ether-motes"></div>
+    <div class="ether-glow" id="ether-glow"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#shop" class="brand" data-nav="shop">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/static/favicon.svg?v=20261211a" alt="" width="42" height="42" decoding="async" />
+          </span>
+          <span class="brand-text">
+            <strong id="site-title">ChenXi · Sacred Dawn</strong>
+            <small>SACRED DAWN · SUBSCRIPTION &amp; REDEEM SANCTUARY</small>
+          </span>
+        </a>
+
+        <nav class="nav-tabs no-anim" aria-label="主导航">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <button type="button" class="nav-tab active" data-tab="shop">选购商品</button>
+          <button type="button" class="nav-tab" data-tab="redeem">卡密自助兑换</button>
+          <button type="button" class="nav-tab" data-tab="orders">订单查询</button>
+          <button type="button" class="nav-tab" data-tab="admin">管理后台</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="topbar-status" id="header-status">
+            <span class="status-dot"></span>
+            <span id="header-status-text">服务在线</span>
+          </div>
+
+          <button
+            type="button"
+            class="chime-btn"
+            id="sound-toggle-btn"
+            aria-pressed="false"
+            aria-label="切换空灵水晶微圣音（默认静音）"
+            title="空灵水晶微圣音：当前静音（点击开启）"
+          >
+            <svg class="icon-chime-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 3v3m0 0a5 5 0 0 1 5 5v3l1.6 2.2a.8.8 0 0 1-.65 1.27H6.05a.8.8 0 0 1-.65-1.27L7 14v-3a5 5 0 0 1 5-5Z"></path>
+              <path d="M10 20a2 2 0 0 0 4 0"></path>
+              <path d="M18.5 7.5c1 .9 1.6 2.1 1.6 3.5"></path>
+            </svg>
+            <svg class="icon-chime-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 3v3m0 0a5 5 0 0 1 5 5v3l1.6 2.2a.8.8 0 0 1-.65 1.27H6.05a.8.8 0 0 1-.65-1.27L7 14v-3a5 5 0 0 1 5-5Z"></path>
+              <path d="M10 20a2 2 0 0 0 4 0"></path>
+              <path d="M4 4l16 16"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle-btn"
+            aria-label="切换天色意境（晨曦 / 暮光 / 星夜）"
+            title="切换天色意境：晨曦云海 · 暮光神殿 · 星夜银河"
+          >
+            <svg class="icon-dawn" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M5.28 5.28l1.56 1.56M17.16 17.16l1.56 1.56M2.5 12h2.2M19.3 12h2.2M6.84 17.16l-1.56 1.56M18.72 5.28l-1.56 1.56"></path>
+            </svg>
+            <svg class="icon-twilight" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M3 17h18"></path>
+              <path d="M6 20h12"></path>
+              <path d="M7 17a5 5 0 0 1 10 0"></path>
+              <path d="M12 6v2.5M5.6 9.6l1.7 1.7M18.4 9.6l-1.7 1.7"></path>
+            </svg>
+            <svg class="icon-night" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M20.6 14.2A8.5 8.5 0 1 1 9.8 3.4a6.7 6.7 0 0 0 10.8 10.8Z"></path>
+              <path d="M18 4l.6 1.6L20.2 6l-1.6.6L18 8.2l-.6-1.6L15.8 6l1.6-.4L18 4Z"></path>
+            </svg>
+            <span class="theme-label" id="theme-realm-label">晨曦</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="demo-banner hidden" role="status">
+      当前运行在 <strong>本地全栈 Mock 联调模式</strong>：订单出卡、提货码核销与卡密兑换均为本地模拟引擎驱动，可完整跑通前后端交互流程（Swagger 接口文档：<a href="/docs" style="color:inherit;text-decoration:underline;">/docs</a>）。
+    </div>
+
+    <main class="main-container">
+      <section class="notice-strip" id="notice-strip">
+        <span class="notice-badge">服务公告</span>
+        <p id="site-notice">支持自助选购直充与卡密实时兑换。提交待支付订单后请联系客服完成付款，或直接使用提货码秒发。</p>
+      </section>
+
+      <!-- TAB 1: SHOP -->
+      <section id="tab-shop" class="view-panel active">
+        <div class="hero-card" id="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">CELESTIAL AI SUBSCRIPTION &amp; CREDIT SANCTUARY</p>
+            <h1>即选即配的 <span class="halo-text">AI 会员直充</span><br />与自助卡密中心</h1>
+            <p class="hero-desc">
+              精选全球主流 AI 订阅与编程额度规格，支持提货码自动秒发、待付款订单全程追踪，以及卡密实时预检与一键核销激活。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-celestial btn-magnetic" id="jump-catalog-btn">浏览在售商品</button>
+              <button type="button" class="btn btn-outline" data-jump="redeem">我有卡密，直接去兑换 →</button>
+            </div>
+          </div>
+
+          <!-- SACRED DAWN ASTROLABE & FLOATING ASTRAL SEALS -->
+          <div class="hero-astrolabe-stage">
+            <div class="astrolabe-wrap" id="hero-astrolabe">
+              <svg class="astrolabe-svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ast-gold" x1="20" y1="20" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--dawn-1)" stop-opacity="0.9" />
+                    <stop offset="50%" stop-color="var(--dawn-2)" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="var(--dawn-3)" stop-opacity="0.9" />
+                  </linearGradient>
+                  <radialGradient id="ast-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--dawn-1)" stop-opacity="0.42" />
+                    <stop offset="52%" stop-color="var(--dawn-2)" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="var(--dawn-3)" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="160" cy="160" r="146" fill="url(#ast-halo)" />
+
+                <g class="ast-ring-outer">
+                  <circle cx="160" cy="160" r="142" stroke="url(#ast-gold)" stroke-width="0.9" stroke-opacity="0.62" />
+                  <circle cx="160" cy="160" r="134" stroke="url(#ast-gold)" stroke-width="0.6" stroke-dasharray="2 7.3" stroke-opacity="0.58" />
+                  <path d="M160 11L162.4 17.6L169 20L162.4 22.4L160 29L157.6 22.4L151 20L157.6 17.6Z" fill="url(#ast-gold)" />
+                  <path d="M160 291L161.8 296.2L167 298L161.8 299.8L160 305L158.2 299.8L153 298L158.2 296.2Z" fill="url(#ast-gold)" opacity="0.75" />
+                  <path d="M18 153L19.8 158.2L25 160L19.8 161.8L18 167L16.2 161.8L11 160L16.2 158.2Z" fill="url(#ast-gold)" opacity="0.75" />
+                  <path d="M302 153L303.8 158.2L309 160L303.8 161.8L302 167L300.2 161.8L295 160L300.2 158.2Z" fill="url(#ast-gold)" opacity="0.75" />
+                </g>
+
+                <g class="ast-ring-mid">
+                  <ellipse cx="160" cy="160" rx="116" ry="52" transform="rotate(-28 160 160)" stroke="url(#ast-gold)" stroke-width="0.85" stroke-opacity="0.5" />
+                  <ellipse cx="160" cy="160" rx="116" ry="52" transform="rotate(28 160 160)" stroke="url(#ast-gold)" stroke-width="0.85" stroke-opacity="0.45" />
+                  <circle cx="160" cy="160" r="106" stroke="url(#ast-gold)" stroke-width="0.75" stroke-dasharray="5 6" stroke-opacity="0.48" />
+                  <circle cx="160" cy="54" r="3.4" fill="var(--dawn-1)" />
+                  <circle cx="252" cy="213" r="2.8" fill="var(--dawn-3)" />
+                  <circle cx="68" cy="213" r="2.8" fill="var(--dawn-2)" />
+                </g>
+
+                <g class="ast-ring-inner">
+                  <polygon points="160,72 236,204 84,204" stroke="url(#ast-gold)" stroke-width="0.65" stroke-opacity="0.34" />
+                  <polygon points="160,248 236,116 84,116" stroke="url(#ast-gold)" stroke-width="0.65" stroke-opacity="0.34" />
+                  <circle cx="160" cy="160" r="76" stroke="url(#ast-gold)" stroke-width="1" stroke-opacity="0.65" />
+                </g>
+              </svg>
+
+              <div class="astrolabe-core">
+                <span class="astrolabe-eyebrow">SANCTUARY</span>
+                <strong class="metric-value mono astrolabe-count" id="hero-sku-count">11</strong>
+                <span class="astrolabe-caption">在售臻选规格</span>
+              </div>
+            </div>
+
+            <div class="astral-seals-dock">
+              <div class="astral-seal">
+                <span class="seal-glyph" aria-hidden="true">✦</span>
+                <div>
+                  <span class="metric-label">交付方式</span>
+                  <strong class="metric-value">直购核销 + 提货码秒发</strong>
+                </div>
+              </div>
+              <div class="astral-seal">
+                <span class="seal-glyph" aria-hidden="true">◈</span>
+                <div>
+                  <span class="metric-label">安全保障</span>
+                  <strong class="metric-value">幂等防重 · 全程可查</strong>
+                </div>
+              </div>
+              <div class="astral-seal">
+                <span class="seal-glyph" aria-hidden="true">✧</span>
+                <div>
+                  <span class="metric-label">核销中枢</span>
+                  <strong class="metric-value">实时预检 · 一键激活</strong>
+                </div>
+              </div>
+              <div class="astral-seal">
+                <span class="seal-glyph" aria-hidden="true">☾</span>
+                <div>
+                  <span class="metric-label">客服支持</span>
+                  <strong class="metric-value metric-contact" id="hero-contact">在线工单与专属客服</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" id="catalog-anchor">
+          <div class="filter-pills" id="category-filters" role="tablist" aria-label="商品分类筛选">
+            <button type="button" class="pill active" data-category="all">全部规格</button>
+            <button type="button" class="pill" data-category="chatgpt">ChatGPT 会员</button>
+            <button type="button" class="pill" data-category="codex">Codex 额度</button>
+            <button type="button" class="pill" data-category="grok">Grok 会员</button>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="catalog-search" placeholder="搜索规格、区服或编号（按 / 快速搜索）…" />
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid" aria-live="polite">
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+          <div class="sku-card skeleton-card" aria-hidden="true"><div class="sk-line sk-w40"></div><div class="sk-line sk-w80"></div><div class="sk-line sk-w60"></div><div class="sk-foot"></div></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REDEEM (STAR-KEY ALTAR) -->
+      <section id="tab-redeem" class="view-panel">
+        <div class="split-layout">
+          <div class="card-surface">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">STAR-KEY REDEMPTION ALTAR</p>
+                <h2>卡密自助兑换中心</h2>
+              </div>
+              <span class="tag-chip">星钥预检 → 启封核销 → 圣契降临</span>
+            </div>
+
+            <div class="stepper" id="redeem-stepper">
+              <div class="step-item active" data-step="1">
+                <span class="step-num">Ⅰ</span>
+                <span>卡密预检</span>
+              </div>
+              <div class="step-line"></div>
+              <div class="step-item" data-step="2">
+                <span class="step-num">Ⅱ</span>
+                <span>提交兑换</span>
+              </div>
+              <div class="step-line"></div>
+              <div class="step-item" data-step="3">
+                <span class="step-num">Ⅲ</span>
+                <span>完成核销</span>
+              </div>
+            </div>
+
+            <form id="redeem-form" class="stack-form">
+              <label class="field">
+                <span>星钥卡密（Card Code）</span>
+                <input type="text" id="redeem-card-input" class="mono" required placeholder="请粘贴待核销或预检的卡密，右侧星坛将实时感应…" autocomplete="off" spellcheck="false" />
+              </label>
+
+              <details class="extra-details">
+                <summary>附加充值信息（选填：当卡密要求绑定目标邮箱或附加参数时展开）</summary>
+                <div class="extra-fields-stack">
+                  <label class="field">
+                    <span>目标充值邮箱 / 账号（选填，系统将自动为您封装提交）</span>
+                    <input type="text" id="redeem-email-input" placeholder="例如：user@example.com（无需手写 JSON）" autocomplete="email" />
+                  </label>
+                  <details class="advanced-json-details">
+                    <summary>高级自定义 JSON 参数（仅特殊复合参数时填写）</summary>
+                    <label class="field" style="margin-top:8px">
+                      <textarea id="redeem-extra-input" rows="2" class="mono" placeholder='例如：{"region": "us"}'></textarea>
+                    </label>
+                  </details>
+                </div>
+              </details>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline" id="btn-precheck">仅预检卡密</button>
+                <button type="button" class="btn btn-outline" id="btn-card-status">查询卡密状态</button>
+                <button type="submit" class="btn btn-primary btn-celestial btn-magnetic" id="btn-redeem-run">预检并立即兑换</button>
+              </div>
+            </form>
+
+            <div id="redeem-action-box" class="action-box hidden">
+              <h3>补充验证操作</h3>
+              <p class="muted">若当前兑换任务提示需补充验证码或确认指令，请按提示填写操作类型与参数后提交。</p>
+              <div class="grid-2">
+                <label class="field">
+                  <span>操作指令（op）</span>
+                  <input type="text" id="action-op-input" placeholder="例如：verify / confirm" />
+                </label>
+                <label class="field">
+                  <span>当前任务编号</span>
+                  <input type="text" id="action-token-input" class="mono" readonly />
+                </label>
+              </div>
+              <label class="field" style="margin-top:10px">
+                <span>补充参数 JSON（选填）</span>
+                <textarea id="action-extra-input" rows="2" class="mono" placeholder='例如：{"code": "123456"}'></textarea>
+              </label>
+              <div style="margin-top:12px">
+                <button type="button" class="btn btn-primary" id="btn-send-action">提交补充操作</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card-surface result-panel">
+            <div class="section-head">
+              <h3>星坛核验回执</h3>
+              <button type="button" class="btn btn-sm btn-outline hidden" id="btn-stop-poll">暂停自动刷新</button>
+            </div>
+            <div id="redeem-result-box" class="result-empty altar-idle" data-charge="0">
+              <div class="altar-seal-wrap" aria-hidden="true">
+                <svg class="altar-seal-svg" viewBox="0 0 180 180" fill="none">
+                  <circle cx="90" cy="90" r="78" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+                  <circle class="altar-charge-ring" cx="90" cy="90" r="70" stroke="url(#altar-grad)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="8 10.3" />
+                  <g class="altar-inner-orbit">
+                    <polygon points="90,34 138,118 42,118" stroke="url(#altar-grad)" stroke-width="0.9" stroke-opacity="0.45" />
+                    <polygon points="90,146 138,62 42,62" stroke="url(#altar-grad)" stroke-width="0.9" stroke-opacity="0.45" />
+                    <circle cx="90" cy="90" r="46" stroke="url(#altar-grad)" stroke-width="1" stroke-dasharray="3 5" />
+                  </g>
+                  <path class="altar-core-star" d="M90 62C92.4 79.5 96.5 83.6 114 86C96.5 88.4 92.4 92.5 90 110C87.6 92.5 83.5 88.4 66 86C83.5 83.6 87.6 79.5 90 62Z" fill="url(#altar-grad)" />
+                  <defs>
+                    <linearGradient id="altar-grad" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="var(--dawn-1)" />
+                      <stop offset="50%" stop-color="var(--dawn-2)" />
+                      <stop offset="100%" stop-color="var(--dawn-3)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <strong class="altar-title" id="altar-whisper">星坛静候 · 置入卡密即刻感应</strong>
+              <div class="altar-sub">在左侧粘贴卡密并点击 <strong>“仅预检卡密”</strong> 或 <strong>“预检并立即兑换”</strong>，此处将展开鎏金圣契核验回执。</div>
+            </div>
+            <div class="mini-divider" aria-hidden="true"><span>✧ ✦ ✧</span></div>
+            <div class="inline-head">
+              <h4>本机最近兑换记录</h4>
+              <button type="button" class="text-link" id="btn-clear-local-redeems">清空记录</button>
+            </div>
+            <div id="local-redeem-history" class="history-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDERS -->
+      <section id="tab-orders" class="view-panel">
+        <div class="split-layout">
+          <div class="card-surface">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">CELESTIAL ORDER LEDGER</p>
+                <h2>订单支付与交付查询</h2>
+              </div>
+              <span class="tag-chip">凭订单号 + 查询码提取</span>
+            </div>
+            <form id="order-lookup-form" class="stack-form">
+              <div class="grid-2">
+                <label class="field">
+                  <span>订单编号（Order ID）</span>
+                  <input type="text" id="lookup-order-id" class="mono" required placeholder="CX-..." spellcheck="false" />
+                </label>
+                <label class="field">
+                  <span>安全查询码（Query Code）</span>
+                  <input type="text" id="lookup-query-code" class="mono" required placeholder="8 位查询码" spellcheck="false" />
+                </label>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-celestial btn-magnetic" id="btn-lookup-submit">查询订单详情</button>
+                <button type="button" class="btn btn-outline" id="btn-refresh-order">刷新最新发货状态</button>
+              </div>
+            </form>
+
+            <div id="order-lookup-result" class="order-detail-box hidden"></div>
+          </div>
+
+          <aside class="card-surface">
+            <div class="inline-head">
+              <h3>本机最近下单记录</h3>
+              <button type="button" class="text-link" id="btn-clear-local-orders">清空记录</button>
+            </div>
+            <p class="muted">本机缓存最近 12 笔订单凭证，点击任意条目即可一键填入并刷新最新交付状态。</p>
+            <div id="local-order-history" class="history-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 4: ADMIN -->
+      <section id="tab-admin" class="view-panel">
+        <div id="admin-auth-card" class="card-surface auth-card hidden">
+          <p class="eyebrow">STORE MANAGEMENT</p>
+          <h2 id="admin-auth-title">管理员登录</h2>
+          <p class="muted" id="admin-auth-desc">输入管理员密码进入后台管理中心。</p>
+          <form id="admin-auth-form" class="stack-form">
+            <label class="field">
+              <span id="admin-pass-label">管理员密码</span>
+              <input type="password" id="admin-password-input" required minlength="6" placeholder="至少 6 位密码" />
+            </label>
+            <button type="submit" class="btn btn-primary" id="admin-auth-submit">登录后台</button>
+          </form>
+        </div>
+
+        <div id="admin-console" class="hidden"></div>
+      </section>
+    </main>
+
+    <footer class="ether-footer"><span>✧ 晨曦圣殿 · 幂等安全 · 即时启封 · 全程可溯 ✧</span></footer>
+
+    <!-- MOBILE BOTTOM TAB BAR -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="移动端底部导航">
+      <button type="button" class="m-nav-item active" data-tab="shop">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span>选购</span>
+      </button>
+      <button type="button" class="m-nav-item" data-tab="redeem">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+        <span>卡密兑换</span>
+      </button>
+      <button type="button" class="m-nav-item" data-tab="orders">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+        <span>查单</span>
+      </button>
+      <button type="button" class="m-nav-item" data-tab="admin">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>后台</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- CHECKOUT MODAL (Desktop Sanctuary Dialog / Mobile Bottom Sheet) -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-sku-title" data-modal-realm="chatgpt">
+    <div class="modal-card">
+      <div class="modal-sigil-watermark" id="modal-sigil-watermark" aria-hidden="true"></div>
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">SACRED ORDER · 缔结圣约</p>
+          <h3 id="modal-sku-title">确认选购规格</h3>
+        </div>
+        <button type="button" class="icon-close" id="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <form id="checkout-form" class="stack-form">
+        <div class="sku-summary-bar">
+          <div>
+            <span class="muted">规格编号 #<span id="modal-sku-id" class="mono"></span></span>
+            <strong id="modal-sku-name"></strong>
+          </div>
+          <div class="price-display mono" id="modal-sku-price"></div>
+        </div>
+
+        <label class="field">
+          <span>联系邮箱或充值账号备注（选填，最多 128 字符）</span>
+          <input type="text" id="checkout-customer-ref" maxlength="128" placeholder="例如：name@example.com / 接收通知方式" />
+        </label>
+
+        <label class="field">
+          <span>本店提货码（选填：填入提货码自动核销秒发；留空则生成待付款订单）</span>
+          <input type="text" id="checkout-voucher-code" class="mono" maxlength="64" placeholder="CXV-XXXXXXXXXXXX（无提货码请留空）" spellcheck="false" />
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-celestial btn-block btn-magnetic" id="checkout-submit-btn">立即提交订单</button>
+      </form>
+
+      <div id="checkout-result" class="checkout-result hidden"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <!--__CX_INLINE_BOOTSTRAP__-->
+  <script src="/static/app.js?v=20261211a"></script>
+</body>
+</html>
